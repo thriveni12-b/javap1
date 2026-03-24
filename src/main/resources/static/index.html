@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToList - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">ToList</div>
+      <nav class="top-nav"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a></nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="ghost">🌙 Dark</button>
+        <button id="btnGoLogin" class="ghost">Sign in</button>
+      </div>
+    </header>
+
+    <section id="homePage" class="page active">
+      <div class="card hero-card">
+        <div class="hero-content">
+          <div>
+            <p class="eyebrow">Focus on what matters</p>
+            <h1>Organize your day with calm, simple todo planning.</h1>
+            <p class="subtitle">ToList helps you track tasks, hit goals, and build better habits with minimal friction.</p>
+            <div class="home-actions">
+              <button id="btnGoTodo" class="primary">Open Todo List</button>
+              <button class="secondary">Start for free</button>
+            </div>
+            <div class="quick-stats">
+              <div><strong>10k+</strong> daily users</div>
+              <div><strong>4.8</strong> app rating</div>
+              <div><strong>99%</strong> tasks completed</div>
+            </div>
+          </div>
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80" alt="Todo innovation" class="hero-image" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="card features-card">
+      <div class="section-head"><h2>Why people love ToList</h2><p>Built to help you plan faster and feel less overwhelmed.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><h3>Smart prioritization</h3><p>Set priorities with colors, due dates, and quick tags.</p></article>
+        <article class="feature"><h3>Focus timer</h3><p>Use built-in focus sessions to complete deep work without distractions.</p></article>
+        <article class="feature"><h3>Progress tracking</h3><p>See your productivity streak and measure weekly wins.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="card about-card">
+      <div class="about-grid">
+        <div><h2>Designed for calm productivity</h2><p>ToList is a lightweight, no-nonsense task manager for busy days. Add tasks quickly, reorder work, mark complete, and keep your list clean.</p><p>It works in your browser instantly and keeps your focus on what matters.</p></div>
+        <div class="about-screenshot"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Team planning" /></div>
+      </div>
+    </section>
+
+    <div id="loginPage" class="page hidden">
+      <div class="card">
+        <h2>Login</h2>
+        <p>Enter any username/password to continue (demo only).</p>
+        <form id="loginForm">
+          <input id="username" placeholder="Username" required />
+          <input id="password" type="password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+        <div id="loginError" class="message"></div>
+      </div>
+    </div>
+
+    <div id="todoPage" class="page hidden">
+      <div class="card">
+        <div class="todo-header">
+          <div>
+            <h2>My Todo List</h2>
+            <p class="subtitle">Add tasks, set priorities, and stay productive.</p>
+          </div>
+          <button id="btnBackHome" class="secondary">Back Home</button>
+        </div>
+
+        <!-- Add task row -->
+        <div class="input-row">
+          <input id="taskInput" placeholder="Write a task" />
+          <select id="prioritySelect">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+          <input id="dueDateInput" type="date" title="Due date (optional)" />
+          <button id="addBtn">Add</button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progressFill"></div></div>
+          <span id="progressLabel">0 / 0 completed</span>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="active">Active</button>
+          <button class="tab" data-filter="completed">Completed</button>
+          <button class="tab" data-filter="high">🔴 High</button>
+          <button class="tab" data-filter="overdue">⚠️ Overdue</button>
+        </div>
+
+        <div id="message" class="message"></div>
+        <ul id="list" class="todo-list"></ul>
+
+        <!-- Clear completed button -->
+        <div class="list-footer">
+          <span id="remainingCount"></span>
+          <button id="clearCompleted" class="ghost small">Clear completed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
